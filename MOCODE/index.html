@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MOCODE | Front-End Developer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;900&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet"/>
+  <link rel="sheet" href="style.css>">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    [data-theme="dark"] {
+      --bg: #0d0d0d; --bg2: #111111; --card: #161616;
+      --text: #e0e0e0; --muted: #888; --border: #2a2a2a;
+      --white: #fff; --nav-bg: rgba(13,13,13,0.92);
+    }
+    [data-theme="light"] {
+      --bg: #f5f5f7; --bg2: #ebebee; --card: #ffffff;
+      --text: #1a1a2e; --muted: #666; --border: #d8d8e0;
+      --white: #1a1a2e; --nav-bg: rgba(245,245,247,0.92);
+    }
+    :root { --accent: #6c63ff; --accent2: #ff6584; }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg); color: var(--text);
+      overflow-x: hidden; transition: background .35s, color .35s;
+    }
+    html[lang="ar"] body { font-family: 'Cairo', sans-serif; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 999;
+      background: var(--nav-bg); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%; height: 70px; transition: background .35s, border-color .35s;
+    }
+    .logo { font-size: 1.3rem; font-weight: 700; color: var(--white); letter-spacing: 1px; text-decoration: none; }
+    .logo span { color: var(--accent); }
+    nav ul { display: flex; gap: 2rem; list-style: none; }
+    nav ul a { color: var(--muted); text-decoration: none; font-size: .9rem; font-weight: 500; transition: color .3s; }
+    nav ul a:hover { color: var(--accent); }
+    .nav-controls { display: flex; align-items: center; gap: .7rem; }
+
+    .theme-toggle {
+      width: 46px; height: 24px; border-radius: 12px;
+      background: var(--border); border: none; cursor: pointer;
+      position: relative; transition: background .3s; flex-shrink: 0; outline: none;
+    }
+    .theme-toggle::before {
+      content: ''; position: absolute; top: 4px; left: 4px;
+      width: 16px; height: 16px; border-radius: 50%;
+      background: var(--accent); transition: transform .3s;
+    }
+    [data-theme="light"] .theme-toggle::before { transform: translateX(22px); }
+    .theme-icon { font-size: 13px; position: absolute; top: 50%; transform: translateY(-50%); pointer-events: none; }
+    .theme-icon.moon { left: 6px; }
+    .theme-icon.sun  { right: 5px; }
+
+    .lang-btn {
+      background: transparent; border: 1px solid var(--border);
+      color: var(--text); font-family: inherit; font-size: .78rem;
+      font-weight: 700; padding: .3rem .85rem; border-radius: 20px;
+      cursor: pointer; transition: border-color .2s, color .2s; outline: none;
+    }
+    .lang-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .hire-btn {
+      background: var(--accent); color: #fff; border: none; padding: .55rem 1.4rem;
+      border-radius: 30px; font-family: inherit; font-weight: 600;
+      font-size: .85rem; cursor: pointer; letter-spacing: .5px;
+      transition: opacity .2s; text-decoration: none;
+    }
+    .hire-btn:hover { opacity: .85; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { width: 24px; height: 2px; background: var(--white); border-radius: 2px; }
+
+    /* HERO */
+    #home {
+      min-height: 100vh; display: flex; align-items: center;
+      padding: 80px 5% 40px; gap: 3rem;
+      position: relative; overflow: hidden;
+    }
+    #home::before {
+      content: ''; position: absolute; top: -200px; right: -200px;
+      width: 600px; height: 600px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(108,99,255,.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    html[dir="rtl"] #home::before { right: auto; left: -200px; }
+    .hero-text { flex: 1; max-width: 600px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: .5rem;
+      border: 1px solid var(--border); border-radius: 30px;
+      padding: .35rem 1rem; font-size: .78rem; color: var(--muted); margin-bottom: 1.5rem;
+    }
+    .badge::before {
+      content: ''; width: 8px; height: 8px; border-radius: 50%;
+      background: #4caf50; flex-shrink: 0; box-shadow: 0 0 6px #4caf50;
+    }
+    .hero-text h1 {
+      font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 900; line-height: 1.2;
+      color: var(--white); margin-bottom: 1rem;
+    }
+    .hero-text h1 span { color: var(--accent); }
+    .hero-text p { font-size: 1rem; color: var(--muted); line-height: 1.9; margin-bottom: 2rem; max-width: 480px; }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--accent); color: #fff; padding: .75rem 2rem;
+      border-radius: 30px; text-decoration: none; font-weight: 600;
+      font-size: .9rem; transition: transform .2s, opacity .2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); opacity: .9; }
+    .btn-outline {
+      border: 1px solid var(--border); color: var(--text); padding: .75rem 2rem;
+      border-radius: 30px; text-decoration: none; font-weight: 500;
+      font-size: .9rem; transition: border-color .2s, color .2s;
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    .hero-img {
+      flex-shrink: 0; position: relative;
+      width: clamp(240px, 35vw, 400px); height: clamp(240px, 35vw, 400px);
+    }
+    .hero-img::before {
+      content: ''; position: absolute; inset: -10px; border-radius: 50%;
+      border: 2px dashed rgba(108,99,255,.4); animation: spin 20s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .hero-img img {
+      width: 100%; height: 100%; border-radius: 50%;
+      object-fit: cover; border: 4px solid var(--border); filter: grayscale(20%);
+    }
+    .hero-img .role-tag {
+      position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
+      background: var(--accent); color: #fff; font-size: .7rem;
+      font-weight: 700; letter-spacing: 1.5px; padding: .4rem 1rem;
+      border-radius: 20px; white-space: nowrap;
+    }
+
+    /* SECTIONS */
+    section { padding: 90px 5%; }
+    .section-header { text-align: center; margin-bottom: 3.5rem; }
+    .section-header h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 800; color: var(--white); }
+    .section-header p { color: var(--muted); margin-top: .5rem; font-size: .95rem; }
+    .section-header .line { width: 50px; height: 3px; background: var(--accent); margin: .8rem auto 0; border-radius: 3px; }
+
+    /* ABOUT */
+    #about { background: var(--bg2); }
+    .about-inner { display: flex; align-items: center; gap: 4rem; max-width: 1100px; margin: 0 auto; }
+    .about-img-wrap { flex-shrink: 0; position: relative; width: clamp(200px,28vw,340px); height: clamp(250px,35vw,420px); }
+    .about-img-wrap img { width: 100%; height: 100%; object-fit: cover; border-radius: 16px; border: 4px solid var(--border); }
+    .about-img-wrap .exp-badge {
+      position: absolute; bottom: -20px; right: -20px;
+      background: var(--accent); color: #fff;
+      padding: 1rem 1.4rem; border-radius: 12px; text-align: center;
+      font-weight: 700; font-size: 1.5rem; line-height: 1.2;
+    }
+    html[dir="rtl"] .about-img-wrap .exp-badge { right: auto; left: -20px; }
+    .about-img-wrap .exp-badge small { display: block; font-size: .65rem; font-weight: 500; }
+    .about-content { flex: 1; }
+    .about-content .tag { font-size: .8rem; color: var(--accent); font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: .5rem; }
+    .about-content h2 { font-size: 2rem; color: var(--white); font-weight: 800; margin-bottom: 1rem; }
+    .about-content p { color: var(--muted); line-height: 1.9; margin-bottom: 1rem; font-size: .95rem; }
+    .stats { display: flex; gap: 2.5rem; margin-top: 2rem; }
+    .stat h3 { font-size: 2.2rem; font-weight: 900; color: var(--accent); }
+    .stat p { color: var(--muted); font-size: .8rem; text-transform: uppercase; letter-spacing: 1px; }
+
+    /* SKILLS */
+    #skills { background: var(--bg); }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(280px,1fr)); gap: 1.5rem; max-width: 900px; margin: 0 auto; }
+    .skill-item { display: flex; flex-direction: column; gap: .4rem; }
+    .skill-label { display: flex; justify-content: space-between; font-size: .85rem; font-weight: 500; color: var(--text); }
+    .bar-bg { background: var(--card); border-radius: 10px; height: 8px; overflow: hidden; border: 1px solid var(--border); }
+    .bar-fill { height: 100%; border-radius: 10px; background: linear-gradient(90deg,var(--accent),var(--accent2)); width: 0; transition: width 1.4s ease; }
+
+    /* PORTFOLIO */
+    #projects { background: var(--bg2); }
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(300px,1fr)); gap: 1.8rem; max-width: 1100px; margin: 0 auto; }
+    .project-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; transition: transform .3s, border-color .3s; }
+    .project-card:hover { transform: translateY(-6px); border-color: var(--accent); }
+    .project-card img { width: 100%; height: 200px; object-fit: cover; }
+    .project-card .p-body { padding: 1.3rem; }
+    .tags { display: flex; gap: .5rem; margin-bottom: .8rem; flex-wrap: wrap; }
+    .tag-pill { background: rgba(108,99,255,.15); color: var(--accent); font-size: .7rem; font-weight: 600; padding: .25rem .7rem; border-radius: 20px; }
+    .project-card h3 { color: var(--white); font-weight: 700; margin-bottom: .5rem; font-size: 1.05rem; }
+    .project-card p { color: var(--muted); font-size: .85rem; line-height: 1.7; margin-bottom: 1.2rem; }
+    .p-links { display: flex; gap: .8rem; }
+    .p-links a { font-size: .78rem; font-weight: 600; text-decoration: none; padding: .4rem 1rem; border-radius: 20px; transition: opacity .2s; }
+    .p-links .demo { background: var(--accent); color: #fff; }
+    .p-links .gh { border: 1px solid var(--border); color: var(--muted); }
+    .p-links a:hover { opacity: .8; }
+
+    /* CONTACT */
+    #contact { background: var(--bg); }
+    .contact-inner { display: flex; gap: 4rem; max-width: 1000px; margin: 0 auto; flex-wrap: wrap; }
+    .contact-info { flex: 1; min-width: 240px; }
+    .contact-info h3 { color: var(--white); font-size: 1.3rem; font-weight: 700; margin-bottom: 1.5rem; }
+    .contact-link { display: flex; align-items: center; gap: .9rem; text-decoration: none; color: var(--muted); font-size: .9rem; margin-bottom: 1.2rem; transition: color .2s; }
+    .contact-link:hover { color: var(--accent); }
+    .contact-link .icon { width: 42px; height: 42px; border-radius: 10px; background: var(--card); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+    .contact-form { flex: 1.4; min-width: 280px; }
+    .form-row { display: flex; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: .4rem; margin-bottom: 1rem; flex: 1; }
+    .form-group label { font-size: .78rem; color: var(--muted); letter-spacing: .5px; text-transform: uppercase; }
+    .form-group input, .form-group textarea {
+      background: var(--card); border: 1px solid var(--border);
+      color: var(--text); border-radius: 10px; padding: .75rem 1rem;
+      font-family: inherit; font-size: .9rem; outline: none; transition: border-color .2s, background .3s;
+    }
+    .form-group input:focus, .form-group textarea:focus { border-color: var(--accent); }
+    .form-group textarea { resize: vertical; min-height: 130px; }
+    .send-btn {
+      width: 100%; background: var(--accent); color: #fff; border: none;
+      padding: .85rem; border-radius: 30px; font-family: inherit;
+      font-size: .95rem; font-weight: 700; letter-spacing: 1px;
+      cursor: pointer; transition: opacity .2s, transform .2s;
+    }
+    .send-btn:hover { opacity: .88; transform: translateY(-1px); }
+
+    /* FOOTER */
+    footer { text-align: center; padding: 2rem 5%; border-top: 1px solid var(--border); color: var(--muted); font-size: .82rem; }
+    footer .logo { font-size: 1.1rem; margin-bottom: .5rem; display: block; }
+
+    /* RTL */
+    html[dir="rtl"] nav ul { flex-direction: row-reverse; }
+    html[dir="rtl"] .hero-btns { justify-content: flex-start; }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      nav ul { display: none; }
+      .hamburger { display: flex; }
+      nav.open ul {
+        display: flex; flex-direction: column; gap: 1rem;
+        position: absolute; top: 70px; left: 0; width: 100%;
+        background: var(--bg2); padding: 1.5rem 5%;
+        border-bottom: 1px solid var(--border);
+      }
+      #home { flex-direction: column-reverse; text-align: center; padding-top: 100px; }
+      .hero-btns { justify-content: center; }
+      .about-inner { flex-direction: column; align-items: center; }
+      .form-row { flex-direction: column; }
+      .stats { gap: 1.5rem; }
+      .nav-controls .hire-btn { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#home" class="logo">&lt;<span>MO</span>CODE/&gt;</a>
+  <ul>
+    <li><a href="#home"     data-en="Home"      data-ar="الرئيسية">Home</a></li>
+    <li><a href="#about"    data-en="About Me"  data-ar="عني">About Me</a></li>
+    <li><a href="#skills"   data-en="Skills"    data-ar="مهاراتي">Skills</a></li>
+    <!--<li><a href="#projects" data-en="Portfolio" data-ar="أعمالي">Portfolio</a></li>-->
+    <li><a href="#contact"  data-en="Contact"   data-ar="تواصل">Contact</a></li>
+  </ul>
+  <div class="nav-controls">
+    <!-- Dark/Light toggle -->
+    <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+      <span class="theme-icon moon">🌙</span>
+      <span class="theme-icon sun">☀️</span>
+    </button>
+    <!-- AR/EN toggle -->
+    <button class="lang-btn" id="langBtn" onclick="toggleLang()">AR</button>
+    <a href="#contact" class="hire-btn" data-en="HIRE ME" data-ar="وظّفني">HIRE ME</a>
+  </div>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-text">
+    <div class="badge" data-en="AVAILABLE FOR FREELANCE" data-ar="متاح للعمل الحر">AVAILABLE FOR FREELANCE</div>
+    <h1 data-en="Front-End<br/><span>Developer</span>" data-ar="مطوّر<br/><span>واجهات أمامية</span>">Front-End<br/><span>Developer</span></h1>
+    <p data-en="Passionate Computer Science student focused on building clean, responsive, and user-friendly web interfaces."
+       data-ar="طالب علوم حاسب شغوف بتطوير واجهات ويب أنيقة وسريعة الاستجابة وسهلة الاستخدام.">
+      Passionate Computer Science student focused on building clean, responsive, and user-friendly web interfaces.
+    </p>
+    <div class="hero-btns">
+      <!---<a href="#projects" class="btn-primary" data-en="VIEW PROJECTS" data-ar="شاهد الأعمال">VIEW PROJECTS</a>-->
+      <a href="#contact"  class="btn-outline"  data-en="CONTACT ME"   data-ar="تواصل معي">CONTACT ME</a>
+    </div>
+  </div>
+  <div class="hero-img">
+    <!-- ← غيّر الـ src بصورتك -->
+    <img src="Image\Rafat1.jpeg" alt="Developer"/>
+    <div class="role-tag" data-en="FRONT-END DEVELOPER" data-ar="مطوّر واجهات أمامية">FRONT-END DEVELOPER</div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header">
+    <h2 data-en="About Me" data-ar="عني">About Me</h2>
+    <p  data-en="Who I am and what I do." data-ar="من أنا وماذا أفعل.">Who I am and what I do.</p>
+    <div class="line"></div>
+  </div>
+  <div class="about-inner">
+    <div class="about-img-wrap">
+      <!-- ← غيّر الـ src بصورتك -->
+      <img src="Image\Rafat2.jpeg" alt="About"/>
+      <div class="exp-badge">2+<small data-en="YEARS LEARNING" data-ar="سنوات تعلّم">YEARS<br/>LEARNING</small></div>
+    </div>
+    <div class="about-content">
+      <div class="tag"   data-en="WHO I AM"                          data-ar="من أنا">WHO I AM</div>
+      <h2 data-en="I TURN THE IDEA INTO AN EXPERIENCE" data-ar="أحوّل الفكرة إلى تجربة">I TURN THE IDEA INTO AN EXPERIENCE</h2>
+      <p  data-en="I'm <strong style='color:var(--white)'>Mohamed Rafat</strong>, a passionate Computer Science student with a strong focus on modern Front-End Development. I specialize in crafting clean, responsive, and user-friendly web interfaces that combine aesthetic appeal with exceptional functionality."
+          data-ar="أنا <strong style='color:var(--white)'> محمد رأفت</strong>، طالب علوم حاسب شغوف بتطوير الواجهات الأمامية الحديثة. أتخصص في بناء واجهات ويب نظيفة وسريعة الاستجابة تجمع بين الجماليات والوظائف الاحترافية.">
+        I'm <strong style="color:var(--white)">Mohamed Rafat</strong>, a passionate Computer Science student with a strong focus on modern Front-End Development.
+      </p>
+      <p  data-en="With a keen eye for detail and a deep commitment to quality, I transform ideas into polished digital experiences. My expertise spans HTML, CSS, JavaScript, and modern frameworks."
+          data-ar="بعين دقيقة للتفاصيل والتزام عميق بالجودة، أحوّل الأفكار إلى تجارب رقمية مصقولة. خبرتي تشمل HTML وCSS وJavaScript والأطر الحديثة.">
+        With a keen eye for detail and a deep commitment to quality, I transform ideas into polished digital experiences.
+       
+      <div class="stats">
+        <div class="stat"><h3>2+</h3><p data-en="Years Learning" data-ar="سنوات تعلّم">Years Learning</p></div>
+       <!-- <div class="stat"><h3>10+</h3><p data-en="Projects Done" data-ar="مشاريع منجزة">Projects Done</p></div>-->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header">
+    <h2 data-en="Skills" data-ar="مهاراتي">Skills</h2>
+    <p  data-en="A collection of tools and technologies I use to weave the digital web."
+        data-ar="مجموعة من الأدوات والتقنيات التي أستخدمها في تطوير الويب.">
+      A collection of tools and technologies I use to weave the digital web.
+    </p>
+    <div class="line"></div>
+  </div>
+  <div class="skills-grid" id="skillsGrid"></div>
+</section>
+
+<!-- PORTFOLIO 
+<section id="projects">
+  <div class="section-header">
+    <h2 data-en="Portfolio" data-ar="أعمالي">Portfolio</h2>
+    <p  data-en="A curated selection of digital products, focusing on clean architecture and intuitive user experiences."
+        data-ar="مجموعة مختارة من المنتجات الرقمية تركز على البنية النظيفة وتجربة المستخدم السلسة.">
+      A curated selection of digital products.
+    </p>
+    <div class="line"></div>
+  </div>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <img src="https://via.placeholder.com/600x300/161616/6c63ff?text=Project+1" alt="Project 1"/>
+      <div class="p-body">
+        <div class="tags"><span class="tag-pill">HTML</span><span class="tag-pill">CSS</span><span class="tag-pill">JS</span></div>
+        <h3 data-en="Gym Website"   data-ar="موقع جيم">Gym Website</h3>
+        <p  data-en="A responsive landing page for a gym supporting Arabic & English. Features pricing plans, services, and smooth UI interactions."
+            data-ar="صفحة هبوط متجاوبة لصالة جيم تدعم العربية والإنجليزية، تشمل خطط الأسعار والخدمات وتفاعلات سلسة.">
+          A responsive landing page for a gym supporting Arabic & English.
+        </p>
+        <div class="p-links">
+          <a href="https://gym-ironcore.netlify.app/"                    class="demo" target="_blank" data-en="LIVE DEMO" data-ar="معاينة">LIVE DEMO</a>
+          <a href="https://github.com/MohamedWahid777/gym-website.git"  class="gh"   target="_blank">GitHub</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <img src="https://via.placeholder.com/600x300/161616/ff6584?text=Project+2" alt="Project 2"/>
+      <div class="p-body">
+        <div class="tags"><span class="tag-pill">HTML</span><span class="tag-pill">CSS</span><span class="tag-pill">JS</span></div>
+        <h3 data-en="Restaurant Website" data-ar="موقع مطعم">Restaurant Website</h3>
+        <p  data-en="An appetizing and responsive landing page for a fast-food restaurant with interactive menu and vibrant visual aesthetics."
+            data-ar="صفحة هبوط متجاوبة لمطعم وجبات سريعة مع قائمة تفاعلية وتصميم بصري نابض بالحياة.">
+          An appetizing and responsive landing page for a fast-food restaurant.
+        </p>
+        <div class="p-links">
+          <a href="https://rurger-rush.netlify.app/"                        class="demo" target="_blank" data-en="LIVE DEMO" data-ar="معاينة">LIVE DEMO</a>
+          <a href="https://github.com/MohamedWahid777/Landing-Page.git"    class="gh"   target="_blank">GitHub</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <img src="https://via.placeholder.com/600x300/161616/6c63ff?text=Project+3" alt="Project 3"/>
+      <div class="p-body">
+        <div class="tags"><span class="tag-pill">HTML</span><span class="tag-pill">CSS</span><span class="tag-pill">JS</span></div>
+        <h3 data-en="Smart Watch Landing Page" data-ar="صفحة ساعة ذكية">Smart Watch Landing Page</h3>
+        <p  data-en="A modern product landing page with smooth scroll animations and effective call-to-action sections."
+            data-ar="صفحة منتج عصرية مع حركات تمرير سلسة وأقسام call-to-action فعّالة.">
+          A modern product landing page with smooth scroll animations.
+        </p>
+        <div class="p-links">
+          <a href="https://smartwatch-pagee.netlify.app/"                   class="demo" target="_blank" data-en="LIVE DEMO" data-ar="معاينة">LIVE DEMO</a>
+          <a href="https://github.com/MohamedWahid777/Landing-Page.git"    class="gh"   target="_blank">GitHub</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>-->
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header">
+    <h2 data-en="Contact"               data-ar="تواصل معي">Contact</h2>
+    <p  data-en="Ready to start a conversation." data-ar="مستعد لبدء محادثة.">Ready to start a conversation.</p>
+    <div class="line"></div>
+  </div>
+  <div class="contact-inner">
+    <div class="contact-info">
+      <h3 data-en="Contact Information" data-ar="معلومات التواصل">Contact Information</h3>
+      <a href="mailto:m01022028382@gmail.com" class="contact-link">
+      <div class="icon">✉️</div>Email</a>
+      <a href="https://github.com/morafat65"  class="contact-link" target="_blank">
+      <div class="icon">🐙</div>GitHub</a>
+      <a href="https://wa.me/201122028382"    class="contact-link" target="_blank">
+        <div class="icon">📱</div>WhatsApp</a>
+        <a href="https://www.facebook.com/share/1Dr1WZBEBT/"    class="contact-link" target="_blank">
+        <div class="icon">📱</div>Facebook</a>
+        <a href="https://www.instagram.com/mohamedrafat734?igsh=Zmd1dno5cjdmdmp1"    class="contact-link" target="_blank">
+        <div class="icon">📱</div>Instagram</a>
+    </div>
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label data-en="FULL NAME"    data-ar="الاسم الكامل">FULL NAME</label>
+          <input type="text"  data-en-ph="John Doe"           data-ar-ph="محمد أحمد"          placeholder="John Doe"/>
+        </div>
+        <div class="form-group">
+          <label data-en="PHONE"        data-ar="رقم الهاتف">PHONE</label>
+          <input type="tel"   placeholder="+20 1XX XXX XXXX"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label data-en="EMAIL"          data-ar="البريد الإلكتروني">EMAIL</label>
+        <input type="email" data-en-ph="john@example.com"    data-ar-ph="example@email.com"  placeholder="john@example.com"/>
+      </div>
+      <div class="form-group">
+        <label data-en="YOUR MESSAGE"   data-ar="رسالتك">YOUR MESSAGE</label>
+        <textarea data-en-ph="Write your message here..." data-ar-ph="اكتب رسالتك هنا..." placeholder="Write your message here..."></textarea>
+      </div>
+      <button class="send-btn" data-en="SEND MESSAGE" data-ar="إرسال الرسالة" onclick="sendMessage()">SEND MESSAGE</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="logo">&lt;<span style="color:var(--accent)">MO</span>CODE/&gt;</span>
+  <span data-en="Front-End Developer Portfolio" data-ar="بورتفوليو مطوّر واجهات أمامية">Front-End Developer Portfolio</span><br/>
+  <span data-en="© 2026 Your Name. All rights reserved." data-ar="© 2026 اسمك. جميع الحقوق محفوظة.">© 2026 Your Name. All rights reserved.</span>
+</footer>
+
+<script>
+/* ── SKILLS DATA ── */
+const skills = [
+  { en:'HTML',             ar:'HTML',              pct:95 },
+  { en:'CSS',              ar:'CSS',               pct:90 },
+  { en:'JavaScript',       ar:'جافاسكريبت',        pct:80 },
+  { en:'C++',              ar:'سي بلس بلس',        pct:85 },
+  { en:'Problem Solving',  ar:'حل المشكلات',       pct:75 },
+  { en:'Python',           ar:'بايثون',            pct:64 },
+  { en:'Git & GitHub',     ar:'Git & GitHub',      pct:90 },
+  { en:'Basic Algorithms', ar:'خوارزميات أساسية',  pct:64 },
+];
+
+let lang  = 'en';
+let theme = localStorage.getItem('theme') || 'dark';
+document.documentElement.setAttribute('data-theme', theme);
+
+/* build skill bars */
+function buildSkills() {
+  const g = document.getElementById('skillsGrid');
+  g.innerHTML = '';
+  skills.forEach(s => {
+    const label = lang === 'ar' ? s.ar : s.en;
+    g.innerHTML += `<div class="skill-item">
+      <div class="skill-label"><span>${label}</span><span>${s.pct}%</span></div>
+      <div class="bar-bg"><div class="bar-fill" data-pct="${s.pct}" style="width:${s.pct}%"></div></div>
+    </div>`;
+  });
+}
+buildSkills();
+
+/* ── LANGUAGE TOGGLE ── */
+function toggleLang() {
+  lang = lang === 'en' ? 'ar' : 'en';
+  const isAr = lang === 'ar';
+  const html  = document.documentElement;
+  html.setAttribute('lang', isAr ? 'ar' : 'en');
+  html.setAttribute('dir',  isAr ? 'rtl' : 'ltr');
+  document.getElementById('langBtn').textContent = isAr ? 'English' : 'العربية';
+
+  /* swap all labelled text */
+  document.querySelectorAll('[data-en]').forEach(el => {
+    const v = isAr ? el.dataset.ar : el.dataset.en;
+    if (v !== undefined) el.innerHTML = v;
+  });
+
+  /* swap placeholders */
+  document.querySelectorAll('[data-en-ph]').forEach(el => {
+    el.placeholder = isAr ? el.dataset.arPh : el.dataset.enPh;
+  });
+
+  buildSkills();
+}
+
+/* ── THEME TOGGLE ── */
+function toggleTheme() {
+  theme = theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', theme);
+  localStorage.setItem('theme', theme);
+}
+
+/* ── SKILL BAR ANIMATION ── */
+const obs = new IntersectionObserver(e => {
+  if (e[0].isIntersecting) {
+    document.querySelectorAll('.bar-fill').forEach(b => b.style.width = b.dataset.pct + '%');
+    obs.disconnect();
+  }
+}, { threshold: .2 });
+obs.observe(document.getElementById('skills'));
+
+/* ── HAMBURGER ── */
+function toggleMenu() { document.getElementById('navbar').classList.toggle('open'); }
+
+/* ── SEND ── */
+function sendMessage() {
+  alert(lang === 'ar' ? 'تم الإرسال! (اربطها بـ EmailJS)' : 'Sent! (connect to EmailJS or backend)');
+}
+
+/* ── ACTIVE LINK ── */
+const secs = document.querySelectorAll('section[id]');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  secs.forEach(s => { if (window.scrollY >= s.offsetTop - 80) cur = s.id; });
+  document.querySelectorAll('nav ul a').forEach(a => {
+    a.style.color = a.getAttribute('href') === '#' + cur ? 'var(--accent)' : '';
+  });
+});
+</script>
+</body>
+</html>
